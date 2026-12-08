@@ -9,14 +9,16 @@
     <record id="account_statement_import_form" model="ir.ui.view">
         <field name="model">account.statement.import</field>
         <field name="arch" type="xml">
-            <form string="Upload Bank Statements">
+            <form>
                 <h2>Upload a bank statement file</h2>
                 <p>Supported formats:</p>
                 <ul id="statement_format">
                     <!-- <li>xxx format</li> is added by format-specific modules -->
                 </ul>
-                <field name="statement_file" filename="statement_filename" />
-                <field name="statement_filename" invisible="1" />
+                <group id="main">
+                    <field name="statement_file" filename="statement_filename" />
+                    <field name="statement_filename" invisible="1" />
+                </group>
                 <footer>
                     <button
                         name="import_file_button"
